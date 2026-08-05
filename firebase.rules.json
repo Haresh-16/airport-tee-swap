@@ -1,0 +1,21 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$room": {
+        ".read": true,
+        "meta": { ".write": "!data.exists()" },
+        "players": {
+          "$p": {
+            "pinHash": { ".write": "!data.exists()" },
+            "hasEntered": { ".write": "!data.exists()" }
+          }
+        },
+        "claimed": { "$g": { ".write": "!data.exists()" } },
+        "entries": { "$g": { ".write": "!data.exists()" } },
+        "draw": { ".write": "!data.exists()" }
+      }
+    }
+  }
+}

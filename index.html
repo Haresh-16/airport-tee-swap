@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
 <title>Airport Tee Swap · Gate 5</title>
-<meta name="description" content="Gift-exchange matcher for five friends swapping airport t-shirts. Three pre-book their pairs, two fly standby and get drawn at random.">
+<meta name="description" content="Async gift-exchange matcher for five friends swapping airport t-shirts. Three file their pairs from their own devices; two fly standby and get drawn automatically.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,175 +44,173 @@ body{
 .wrap{max-width:920px;margin:0 auto;padding:0 18px}
 
 /* ── Departures board header ─────────────────────────── */
-.board{
-  padding:40px 0 8px;
-  text-align:center;
-}
+.board{padding:40px 0 8px;text-align:center}
 .board-sub{
   font:500 12px/1 var(--mono);
-  letter-spacing:.32em;
-  color:var(--sky);
-  text-transform:uppercase;
-  margin:0 0 16px;
+  letter-spacing:.32em;color:var(--sky);
+  text-transform:uppercase;margin:0 0 16px;
 }
 .board-sub-2{color:var(--amber-deep);margin:16px 0 0;letter-spacing:.24em}
 .flap{
   margin:0;
   font:600 clamp(26px,6.4vw,52px)/1 var(--mono);
-  letter-spacing:.02em;
-  color:var(--amber);
-  text-transform:uppercase;
+  letter-spacing:.02em;color:var(--amber);text-transform:uppercase;
   display:flex;flex-wrap:wrap;justify-content:center;gap:5px;
 }
 .flap-cell{
   display:inline-block;
   background:linear-gradient(#08101f 48%, #0d1a30 52%);
-  border:1px solid #1e3153;
-  border-radius:5px;
-  padding:.18em .1em .14em;
-  min-width:.92em;
+  border:1px solid #1e3153;border-radius:5px;
+  padding:.18em .1em .14em;min-width:.92em;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 3px 8px rgba(0,0,0,.45);
   text-shadow:0 0 14px rgba(255,196,107,.35);
 }
 .flap-gap{min-width:.5em}
 .runway{
-  position:relative;
-  height:2px;
+  position:relative;height:2px;
   background:repeating-linear-gradient(90deg, var(--line) 0 26px, transparent 26px 40px);
-  margin:34px auto 0;
-  max-width:640px;
-  overflow:visible;
+  margin:34px auto 0;max-width:640px;overflow:visible;
 }
-.plane{
-  position:absolute;top:-15px;left:-4%;
-  font-size:19px;color:var(--sky);
-  animation:fly 10s linear infinite;
-}
+.plane{position:absolute;top:-15px;left:-4%;font-size:19px;color:var(--sky);animation:fly 10s linear infinite}
 @keyframes fly{from{left:-4%}to{left:101%}}
-.tagline{
-  max-width:560px;margin:22px auto 0;
-  color:#aab6cf;font-size:15.5px;
-}
+.tagline{max-width:560px;margin:22px auto 0;color:#aab6cf;font-size:15.5px}
 
-/* ── Ticket-styled form sections ─────────────────────── */
-main{padding:34px 0 90px}
+/* ── Ticket cards & fields ───────────────────────────── */
+main{padding:34px 0 90px;min-height:40vh}
 .ticket{
-  background:var(--paper);
-  color:var(--ink);
-  border-radius:14px;
-  margin:0 0 22px;
-  box-shadow:0 14px 34px rgba(0,0,0,.4);
-  overflow:hidden;
+  background:var(--paper);color:var(--ink);
+  border-radius:14px;margin:0 0 22px;
+  box-shadow:0 14px 34px rgba(0,0,0,.4);overflow:hidden;
 }
 .ticket-strip{
   display:flex;justify-content:space-between;align-items:center;gap:10px;
-  padding:9px 20px;
-  background:var(--ink);
-  color:var(--paper);
-  font:500 11px/1 var(--mono);
-  letter-spacing:.22em;text-transform:uppercase;
+  padding:9px 20px;background:var(--ink);color:var(--paper);
+  font:500 11px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;
 }
 .ticket-strip .dots{color:var(--amber);letter-spacing:.4em}
 .ticket-body{padding:20px 20px 24px}
-.ticket h2{
-  margin:0 0 4px;
-  font:700 27px/1.1 var(--cond);
-  letter-spacing:.03em;text-transform:uppercase;
-}
+.ticket h2{margin:0 0 4px;font:700 27px/1.1 var(--cond);letter-spacing:.03em;text-transform:uppercase}
 .ticket .hint{margin:0 0 18px;color:var(--ink-soft);font-size:14.5px}
-
-.names-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.names-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .field{display:flex;flex-direction:column;gap:6px}
 .field-label{font:600 10.5px/1 var(--mono);letter-spacing:.2em;color:var(--ink-soft)}
-input[type=text],select{
-  font:600 17px/1.2 var(--cond);
-  letter-spacing:.04em;
-  color:var(--ink);
-  background:#fffdf6;
-  border:1.5px solid #d8cbab;
-  border-radius:9px;
-  padding:10px 12px;
-  width:100%;
-  appearance:auto;
+input[type=text],input[type=password],select{
+  font:600 17px/1.2 var(--cond);letter-spacing:.04em;color:var(--ink);
+  background:#fffdf6;border:1.5px solid #d8cbab;border-radius:9px;
+  padding:10px 12px;width:100%;appearance:auto;
 }
-input[type=text]::placeholder{color:#b3a988;font-weight:500}
-input[type=text]:focus-visible,select:focus-visible,button:focus-visible{
-  outline:3px solid var(--sky);outline-offset:2px;
+input::placeholder{color:#b3a988;font-weight:500}
+input[type=password]{font-family:var(--mono);letter-spacing:.3em}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.name-row{display:flex;gap:10px;align-items:flex-end}
+.name-row .field{flex:1}
+.knows-toggle{
+  font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  border:1.5px solid #d8cbab;background:#fffdf6;color:var(--ink-soft);
+  border-radius:9px;padding:13px 12px;cursor:pointer;white-space:nowrap;
 }
-.pair-row{
-  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;
-  padding:10px 0;
-}
-.pair-row + .pair-row{border-top:1px dashed var(--perf)}
-.pair-arrow{
-  font:600 11px/1 var(--mono);letter-spacing:.14em;
-  color:var(--ink-soft);text-transform:uppercase;white-space:nowrap;
-}
+.knows-toggle[aria-pressed=true]{background:#dff3e6;border-color:#8fcdaa;color:#1d6b3f}
 
-/* ── Errors, buttons ─────────────────────────────────── */
+/* ── Buttons, errors, toast ──────────────────────────── */
 .errors{
-  background:#3a1410;
-  border:1px solid #7c2a1d;
-  color:#ffc9bd;
-  border-radius:12px;
-  padding:14px 18px;
-  margin:0 0 18px;
-  font-size:14.5px;
+  background:#3a1410;border:1px solid #7c2a1d;color:#ffc9bd;
+  border-radius:12px;padding:14px 18px;margin:0 0 18px;font-size:14.5px;
 }
 .errors ul{margin:0;padding-left:18px}
 .errors li + li{margin-top:4px}
 .cta-row{text-align:center;margin:26px 0 8px}
 .big-btn{
-  font:600 17px/1 var(--mono);
-  letter-spacing:.14em;text-transform:uppercase;
-  color:#231503;
-  background:linear-gradient(180deg,#ffd28a,var(--amber));
-  border:none;border-radius:12px;
-  padding:17px 30px;
-  cursor:pointer;
+  font:600 16px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  color:#231503;background:linear-gradient(180deg,#ffd28a,var(--amber));
+  border:none;border-radius:12px;padding:16px 28px;cursor:pointer;
   box-shadow:0 10px 26px rgba(255,196,107,.22);
   transition:transform .15s ease, box-shadow .15s ease;
 }
 .big-btn:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(255,196,107,.3)}
 .big-btn:active{transform:translateY(1px)}
-.cta-note{margin:14px auto 0;max-width:480px;color:#8b98b4;font-size:13px}
+.big-btn[disabled]{opacity:.55;cursor:wait;transform:none}
 .ghost-btn{
-  font:500 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
-  color:var(--sky);
-  background:transparent;
-  border:1.5px solid var(--line);
-  border-radius:10px;
-  padding:11px 16px;cursor:pointer;
+  font:500 12.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--sky);background:transparent;border:1.5px solid var(--line);
+  border-radius:10px;padding:10px 15px;cursor:pointer;
 }
 .ghost-btn:hover{border-color:var(--sky)}
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(16px);
+  background:#132542;border:1px solid var(--line);color:#e8ecf5;
+  font:500 13.5px/1.4 var(--body);border-radius:11px;padding:12px 18px;
+  max-width:min(88vw,460px);text-align:center;
+  opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;z-index:50;
+  box-shadow:0 12px 30px rgba(0,0,0,.5);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* ── Results: boarding passes ────────────────────────── */
-#results{margin-top:48px}
+/* ── Room chrome: banners, share, progress, people ───── */
+.banner{
+  border-radius:12px;padding:13px 18px;margin:0 0 18px;font-size:14.5px;
+  background:#122a45;border:1px solid #2b4a77;color:#cfe0fb;
+}
+.banner.gold{background:#3a2c10;border-color:#7c5d1d;color:#ffe1ad}
+.share-row{
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  margin:0 0 20px;
+}
+.share-link{
+  flex:1;min-width:220px;
+  font:500 12.5px/1.3 var(--mono);color:var(--sky);
+  background:#0e1d36;border:1px solid var(--line);border-radius:10px;
+  padding:11px 13px;overflow-wrap:anywhere;
+}
+.signbar{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  color:#8b98b4;margin:0 0 16px;
+}
+.signbar b{color:var(--amber);font-weight:600}
+.progress{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 20px}
+.progress-label{font:500 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#8b98b4}
+.chip{
+  font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  border-radius:999px;padding:7px 11px;border:1px solid var(--line);color:#aab6cf;background:#0e1d36;
+}
+.chip.done{color:#0e2b1a;background:var(--mint);border-color:var(--mint)}
+.chip.me{outline:2px dashed var(--amber-deep);outline-offset:2px}
+.people-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.person-btn{
+  display:flex;flex-direction:column;gap:7px;align-items:flex-start;text-align:left;
+  background:var(--paper);color:var(--ink);
+  border:none;border-radius:13px;padding:15px 16px;cursor:pointer;
+  box-shadow:0 10px 24px rgba(0,0,0,.35);
+  transition:transform .15s ease;
+}
+.person-btn:hover{transform:translateY(-2px)}
+.person-name{font:700 23px/1 var(--cond);letter-spacing:.03em;text-transform:uppercase}
+.person-tags{display:flex;gap:6px;flex-wrap:wrap}
+.ptag{font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;border-radius:5px;padding:4px 7px}
+.ptag.role-k{background:#dff3e6;color:#1d6b3f}
+.ptag.role-s{background:#ffe9c9;color:#9a5b0a}
+.ptag.pin{background:#e3e9f7;color:#31446e}
+.ptag.entered{background:#1b2a47;color:#f7f1e3}
+.pin-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+
+/* ── Boarding passes ─────────────────────────────────── */
 .results-head{
-  text-align:center;
-  font:600 15px/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;
-  color:var(--amber);
-  margin:0 0 22px;
+  text-align:center;font:600 15px/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;
+  color:var(--amber);margin:26px 0 22px;
 }
 .passes{display:grid;gap:16px}
 .pass{
-  position:relative;
-  display:flex;
-  background:var(--paper);
-  color:var(--ink);
-  border-radius:14px;
-  box-shadow:0 12px 30px rgba(0,0,0,.42);
-  overflow:hidden;
-  animation:arrive .5s ease both;
-  animation-delay:var(--d,0ms);
+  position:relative;display:flex;
+  background:var(--paper);color:var(--ink);
+  border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.42);overflow:hidden;
+  animation:arrive .5s ease both;animation-delay:var(--d,0ms);
 }
 @keyframes arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .pass-main{flex:1;padding:16px 20px 18px;position:relative;min-width:0}
 .pass-top{
   display:flex;justify-content:space-between;align-items:center;gap:10px;
   font:500 10.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;
-  color:var(--ink-soft);
-  margin-bottom:14px;
+  color:var(--ink-soft);margin-bottom:14px;
 }
 .tag{padding:4px 8px;border-radius:5px;font-weight:600;letter-spacing:.14em}
 .tag-booked{background:#dff3e6;color:#1d6b3f}
@@ -222,24 +221,18 @@ input[type=text]:focus-visible,select:focus-visible,button:focus-visible{
 .val-big{font-size:37px;color:#12213d}
 .pass-meta{
   font:500 10.5px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;
-  color:var(--ink-soft);
-  border-top:1px solid #e4d9bd;padding-top:10px;margin-top:2px;
+  color:var(--ink-soft);border-top:1px solid #e4d9bd;padding-top:10px;margin-top:2px;
 }
 .stamp{
-  position:absolute;right:16px;top:46%;
-  transform:rotate(-11deg);
+  position:absolute;right:16px;top:46%;transform:rotate(-11deg);
   border:2.5px solid var(--red);color:var(--red);
   font:600 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
-  padding:6px 9px;border-radius:6px;
-  opacity:.8;pointer-events:none;
+  padding:6px 9px;border-radius:6px;opacity:.8;pointer-events:none;
 }
 .pass-stub{
-  width:196px;flex-shrink:0;
-  background:var(--paper-2);
-  border-left:2px dashed var(--perf);
-  padding:16px;
-  display:flex;flex-direction:column;justify-content:space-between;gap:10px;
-  position:relative;
+  width:196px;flex-shrink:0;background:var(--paper-2);
+  border-left:2px dashed var(--perf);padding:16px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:10px;position:relative;
 }
 .pass-stub::before,.pass-stub::after{
   content:'';position:absolute;left:-11px;width:20px;height:20px;
@@ -251,10 +244,9 @@ input[type=text]:focus-visible,select:focus-visible,button:focus-visible{
 .stub-mid .val{font-size:21px}
 .barcode{
   height:34px;border-radius:3px;
-  background:
-    repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px,
-      var(--ink) 5px 6px, transparent 6px 11px,
-      var(--ink) 11px 14px, transparent 14px 16px);
+  background:repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px,
+    var(--ink) 5px 6px, transparent 6px 11px,
+    var(--ink) 11px 14px, transparent 14px 16px);
 }
 .cover{
   position:absolute;inset:0;z-index:2;
@@ -262,33 +254,36 @@ input[type=text]:focus-visible,select:focus-visible,button:focus-visible{
   background:
     radial-gradient(500px 200px at 50% 0%, #16294a 0%, transparent 70%),
     linear-gradient(150deg,#122540,#0b1728);
-  border:none;border-radius:14px;
-  color:var(--amber);cursor:pointer;
-  transition:transform .55s ease, opacity .55s ease;
-  transform-origin:50% 0%;
+  border:none;border-radius:14px;color:var(--amber);cursor:pointer;
+  transition:transform .55s ease, opacity .55s ease;transform-origin:50% 0%;
 }
 .cover-kicker{font:500 11px/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--sky)}
 .cover-name{font:700 30px/1 var(--cond);letter-spacing:.05em;text-transform:uppercase;color:#f2f5fb}
 .cover-cta{font:600 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase}
 .pass.revealed .cover{transform:perspective(700px) rotateX(84deg);opacity:0;pointer-events:none}
-.results-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.waiting{
+  text-align:center;padding:34px 20px 38px;
+}
+.waiting .runway{margin-top:26px}
+.waiting h3{margin:0 0 6px;font:700 26px/1.1 var(--cond);letter-spacing:.04em;text-transform:uppercase}
+.waiting p{margin:0;color:var(--ink-soft);font-size:14.5px}
 
 footer{
   text-align:center;color:#5f6d8c;
   font:500 11px/1.7 var(--mono);letter-spacing:.14em;text-transform:uppercase;
   padding:0 18px 46px;
 }
+footer a{color:#7d93bd}
+.screen{animation:arrive .3s ease both}
 @media (max-width:600px){
   .pass{flex-direction:column}
   .pass-stub{width:auto;border-left:none;border-top:2px dashed var(--perf)}
   .pass-stub::before{left:-11px;top:-11px}
   .pass-stub::after{left:auto;right:-11px;top:-11px;bottom:auto}
-  .pair-row{grid-template-columns:1fr;gap:6px}
-  .pair-arrow{justify-self:center}
 }
 @media (prefers-reduced-motion:reduce){
   .plane{animation:none}
-  .pass{animation:none}
+  .pass,.screen{animation:none}
   .cover{transition:opacity .2s}
   .pass.revealed .cover{transform:none}
   html{scroll-behavior:auto}
@@ -302,300 +297,562 @@ footer{
   <h1 id="flapTitle" class="flap" data-text="AIRPORT TEE SWAP"></h1>
   <p class="board-sub board-sub-2">Gate 5 · Party of 5 · 3 pre-booked · 2 standby</p>
   <div class="runway" aria-hidden="true"><span class="plane">✈</span></div>
-  <p class="tagline">Three of you already know whose airport tee you're buying. The other two fly standby — the board draws their giftees at random. Fair, final, no self-gifting.</p>
+  <p class="tagline">Three of you file your pairs from wherever you are. When the third lands, the board draws the standby two — and everyone sees only their own pass.</p>
 </header>
 
-<main class="wrap">
-  <noscript><div class="errors">This board needs JavaScript to draw the standby pairs.</div></noscript>
+<main class="wrap" id="app" aria-live="polite"></main>
 
-  <section class="ticket" aria-labelledby="crewTitle">
-    <div class="ticket-strip"><span>Form 01 · Crew manifest</span><span class="dots">·····</span></div>
-    <div class="ticket-body">
-      <h2 id="crewTitle">Who's flying?</h2>
-      <p class="hint">Enter all five friends.</p>
-      <div class="names-grid" id="namesGrid"></div>
-    </div>
-  </section>
-
-  <section class="ticket" aria-labelledby="pairsTitle">
-    <div class="ticket-strip"><span>Form 02 · Pre-booked pairs</span><span class="dots">·····</span></div>
-    <div class="ticket-body">
-      <h2 id="pairsTitle">The three who know</h2>
-      <p class="hint">Each of the three picks themselves, then the friend they're gifting.</p>
-      <div id="pairsGrid"></div>
-    </div>
-  </section>
-
-  <div class="errors" id="errors" hidden><ul id="errorsList"></ul></div>
-
-  <div class="cta-row">
-    <button class="big-btn" id="assignBtn" type="button">Draw the standby two ✈</button>
-    <p class="cta-note">Standby giftees are drawn uniformly at random from the two unclaimed names — never themselves.</p>
-  </div>
-
-  <section id="results" hidden aria-labelledby="resultsTitle">
-    <h2 class="results-head" id="resultsTitle">— Final boarding · Gate 5 —</h2>
-    <div class="passes" id="passes"></div>
-    <div class="results-actions">
-      <button class="ghost-btn" id="reshuffleBtn" type="button">Redraw standby</button>
-      <button class="ghost-btn" id="resetBtn" type="button">Start over</button>
-    </div>
-  </section>
-</main>
+<div class="toast" id="toast" role="status"></div>
 
 <footer>One tee per passenger · draw powered by crypto.getRandomValues</footer>
 
 <script>
-(function(){
+/* Paste the Firebase web config object below (replace null). Demo mode runs when null. */
+window.FIREBASE_CONFIG = null;
+</script>
+
+<script type="module">
 'use strict';
-var FRIENDS=5, KNOWN=3, LS='airport-tee-swap-v1';
-function $(s){return document.querySelector(s);}
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){
-  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-});}
 
-/* ── state ── */
-function defaultState(){
-  return{
-    names:['','','','',''],
-    pairs:[{g:-1,r:-1},{g:-1,r:-1},{g:-1,r:-1}]
-  };
-}
-function loadState(){
-  try{
-    var raw=localStorage.getItem(LS);
-    if(!raw)return defaultState();
-    var s=JSON.parse(raw);
-    if(!s||!Array.isArray(s.names)||s.names.length!==FRIENDS||!Array.isArray(s.pairs)||s.pairs.length!==KNOWN)return defaultState();
-    return{
-      names:s.names.map(function(n){return typeof n==='string'?n:'';}),
-      pairs:s.pairs.map(function(p){return{
-        g:Number.isInteger(p.g)?p.g:-1,
-        r:Number.isInteger(p.r)?p.r:-1
-      };})
-    };
-  }catch(e){return defaultState();}
-}
-function saveState(){try{localStorage.setItem(LS,JSON.stringify(state));}catch(e){}}
-var state=loadState();
-var result=null;
+/* ───────────────────────── utils ───────────────────────── */
+const CFG = window.FIREBASE_CONFIG || null;
+const N = 5, K = 3;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* ── fair randomness ── */
-function randInt(n){ /* uniform 0..n-1 with rejection sampling */
-  if(n<=1)return 0;
-  var hasCrypto=typeof crypto!=='undefined'&&crypto.getRandomValues;
-  var limit=Math.floor(0x100000000/n)*n, x, buf=new Uint32Array(1);
+function randInt(n){
+  if(n<=1) return 0;
+  const limit = Math.floor(0x100000000/n)*n, buf = new Uint32Array(1);
+  let x;
   do{
-    if(hasCrypto){crypto.getRandomValues(buf);x=buf[0];}
-    else{x=Math.floor(Math.random()*0x100000000);}
+    if(typeof crypto!=='undefined' && crypto.getRandomValues){ crypto.getRandomValues(buf); x=buf[0]; }
+    else{ x=Math.floor(Math.random()*0x100000000); }
   }while(x>=limit);
   return x%n;
 }
-function shuffle(a){
-  for(var i=a.length-1;i>0;i--){
-    var j=randInt(i+1), t=a[i];a[i]=a[j];a[j]=t;
-  }
-  return a;
-}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=randInt(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function drawStandby(givers,receivers){
-  for(var t=0;t<500;t++){
-    var r=shuffle(receivers.slice()), ok=true;
-    for(var i=0;i<givers.length;i++){if(r[i]===givers[i]){ok=false;break;}}
-    if(ok)return givers.map(function(g,i){return{g:g,r:r[i]};});
+  for(let t=0;t<500;t++){
+    const r=shuffle(receivers.slice());
+    if(r.every((x,i)=>x!==givers[i])) return givers.map((g,i)=>({g,r:r[i]}));
   }
   return null;
 }
-
-/* ── rendering ── */
-function trimmedNames(){return state.names.map(function(n){return n.trim();});}
-
-function renderNames(){
-  var grid=$('#namesGrid');grid.innerHTML='';
-  var ph=['e.g. Maya','e.g. Dev','e.g. Kiran','e.g. Tulsi','e.g. Ash'];
-  state.names.forEach(function(n,i){
-    var wrap=document.createElement('label');wrap.className='field';
-    var lab=document.createElement('span');lab.className='field-label';lab.textContent='FRIEND '+(i+1);
-    var input=document.createElement('input');
-    input.type='text';input.maxLength=24;input.autocomplete='off';
-    input.placeholder=ph[i];input.value=n;
-    input.addEventListener('input',function(){state.names[i]=input.value;saveState();renderPairs();});
-    wrap.appendChild(lab);wrap.appendChild(input);
-    grid.appendChild(wrap);
-  });
+function randId(len){
+  const abc='abcdefghijklmnopqrstuvwxyz0123456789', out=[];
+  for(let i=0;i<len;i++) out.push(abc[randInt(abc.length)]);
+  return out.join('');
 }
-
-function fillSelect(sel,names,current,isExcluded){
-  var ph=document.createElement('option');ph.value='-1';ph.textContent='— pick —';
-  sel.appendChild(ph);
-  names.forEach(function(n,i){
-    if(!n)return;
-    if(isExcluded(i)&&i!==current)return;
-    var o=document.createElement('option');o.value=String(i);o.textContent=n;
-    sel.appendChild(o);
-  });
-  sel.value=String(current);
-  if(sel.value!==String(current))sel.value='-1';
+async function hashPin(roomId, idx, pin){
+  const msg = roomId+'|'+idx+'|'+pin;
+  try{
+    if(crypto && crypto.subtle){
+      const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(msg));
+      return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+    }
+  }catch(e){}
+  let h=2166136261; /* fallback for non-secure preview contexts only */
+  for(const c of msg){ h^=c.codePointAt(0); h=Math.imul(h,16777619)>>>0; }
+  return 'x'+h.toString(16);
 }
-
-function renderPairs(){
-  var box=$('#pairsGrid');box.innerHTML='';
-  var names=trimmedNames();
-  state.pairs.forEach(function(pair){ /* drop picks whose name was cleared */
-    if(pair.g>=0&&!names[pair.g])pair.g=-1;
-    if(pair.r>=0&&!names[pair.r])pair.r=-1;
-  });
-  state.pairs.forEach(function(pair,idx){
-    var row=document.createElement('div');row.className='pair-row';
-    var others=state.pairs.filter(function(_,i){return i!==idx;});
-    var otherG=others.map(function(p){return p.g;});
-    var otherR=others.map(function(p){return p.r;});
-    var gSel=document.createElement('select');
-    var rSel=document.createElement('select');
-    gSel.setAttribute('aria-label','Pair '+(idx+1)+': who is gifting');
-    rSel.setAttribute('aria-label','Pair '+(idx+1)+': who they gift to');
-    fillSelect(gSel,names,pair.g,function(i){return otherG.indexOf(i)!==-1;});
-    fillSelect(rSel,names,pair.r,function(i){return i===pair.g||otherR.indexOf(i)!==-1;});
-    gSel.addEventListener('change',function(){
-      pair.g=parseInt(gSel.value,10);
-      if(pair.r===pair.g)pair.r=-1;
-      saveState();renderPairs();
-    });
-    rSel.addEventListener('change',function(){
-      pair.r=parseInt(rSel.value,10);
-      saveState();renderPairs();
-    });
-    var arrow=document.createElement('span');arrow.className='pair-arrow';arrow.textContent='gifts ✈';
-    row.appendChild(gSel);row.appendChild(arrow);row.appendChild(rSel);
-    box.appendChild(row);
-  });
-}
-
-function showErrors(list){
-  var box=$('#errors'), ul=$('#errorsList');
-  ul.innerHTML='';
-  list.forEach(function(msg){
-    var li=document.createElement('li');li.textContent=msg;ul.appendChild(li);
-  });
-  box.hidden=list.length===0;
-}
-
-function validate(){
-  var errs=[], names=trimmedNames();
-  if(names.some(function(n){return !n;}))errs.push('Enter all five names on the crew manifest.');
-  var lower=names.filter(Boolean).map(function(n){return n.toLowerCase();});
-  var dupes=lower.filter(function(n,i){return lower.indexOf(n)!==i;});
-  if(dupes.length)errs.push('Names must be unique — duplicated: '+dupes.filter(function(n,i){return dupes.indexOf(n)===i;}).join(', ')+'.');
-  if(state.pairs.some(function(p){return p.g<0||p.r<0;}))errs.push('Fill in all three pre-booked pairs.');
-  var gs=state.pairs.map(function(p){return p.g;}).filter(function(v){return v>=0;});
-  var rs=state.pairs.map(function(p){return p.r;}).filter(function(v){return v>=0;});
-  if(new Set(gs).size!==gs.length)errs.push('Each friend gifts only once — a gifter is repeated.');
-  if(new Set(rs).size!==rs.length)errs.push('Each friend receives only once — a giftee is repeated.');
-  if(state.pairs.some(function(p){return p.g>=0&&p.g===p.r;}))errs.push("Nobody gifts themselves — that's just shopping.");
-  return errs;
-}
-
-function remaining(known){
-  var all=[0,1,2,3,4];
-  var gs=known.map(function(p){return p.g;});
-  var rs=known.map(function(p){return p.r;});
-  return{
-    g:all.filter(function(i){return gs.indexOf(i)===-1;}),
-    r:all.filter(function(i){return rs.indexOf(i)===-1;})
-  };
-}
-
-function assign(){
-  var errs=validate();
-  showErrors(errs);
-  if(errs.length){$('#results').hidden=true;return;}
-  var rem=remaining(state.pairs);
-  var auto=drawStandby(rem.g,rem.r);
-  if(!auto){showErrors(['No valid draw exists with these pairs — adjust one pre-booked pair.']);return;}
-  result={
-    known:state.pairs.map(function(p){return{g:p.g,r:p.r};}),
-    auto:auto
-  };
-  renderPasses();
-  var res=$('#results');res.hidden=false;
-  res.scrollIntoView({behavior:'smooth',block:'start'});
-}
-
 function initials(n){
-  var s=n.split(/\s+/).map(function(w){return w.charAt(0);}).join('').toUpperCase().slice(0,3);
+  const s=n.split(/\s+/).map(w=>w.charAt(0)).join('').toUpperCase().slice(0,3);
   return s||'?';
 }
-
-function renderPasses(){
-  var names=trimmedNames();
-  var box=$('#passes');box.innerHTML='';
-  var entries=result.known.map(function(p,i){return{g:p.g,r:p.r,standby:false,n:i};})
-    .concat(result.auto.map(function(p,i){return{g:p.g,r:p.r,standby:true,n:KNOWN+i};}));
-  entries.forEach(function(e,i){
-    var giver=names[e.g], rec=names[e.r];
-    var art=document.createElement('article');
-    art.className='pass'+(e.standby?' standby':'');
-    art.style.setProperty('--d',(i*90)+'ms');
-    art.innerHTML=
-      '<div class="pass-main">'+
-        '<div class="pass-top"><span>Airtee Airways · Boarding pass</span>'+
-        '<span class="tag '+(e.standby?'tag-standby':'tag-booked')+'">'+(e.standby?'Standby':'Pre-booked')+'</span></div>'+
-        '<div class="pass-row"><span class="lbl">Passenger</span><span class="val">'+esc(giver)+'</span></div>'+
-        '<div class="pass-row"><span class="lbl">Gifting an airport tee to</span><span class="val val-big">'+esc(rec)+'</span></div>'+
-        '<div class="pass-meta">Flight TS-10'+(e.n+1)+' · Gate 5 · Seat '+(e.n+1)+'A · Carry-on: 1 tee</div>'+
-        (e.standby?'<div class="stamp">Auto-assigned</div>':'')+
-      '</div>'+
-      '<div class="pass-stub">'+
-        '<div class="stub-top">'+esc(initials(giver))+' ✈ '+esc(initials(rec))+'</div>'+
-        '<div class="stub-mid pass-row"><span class="lbl">To</span><span class="val">'+esc(rec)+'</span></div>'+
-        '<div class="barcode" aria-hidden="true"></div>'+
-      '</div>'+
-      (e.standby?
-        '<button class="cover" type="button">'+
-          '<span class="cover-kicker">Standby passenger</span>'+
-          '<span class="cover-name">'+esc(giver)+'</span>'+
-          '<span class="cover-cta">Tap to reveal your giftee</span>'+
-        '</button>':'');
-    var cover=art.querySelector('.cover');
-    if(cover)cover.addEventListener('click',function(){art.classList.add('revealed');});
-    box.appendChild(art);
-  });
+let toastTimer;
+function toast(msg){
+  const t=$('#toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),4200);
+}
+async function copyText(txt){
+  try{ await navigator.clipboard.writeText(txt); toast('Link copied — send it to all five.'); }
+  catch(e){ toast('Copy blocked — long-press the link to copy it.'); }
 }
 
-function reshuffle(){
-  if(!result)return;
-  var rem=remaining(result.known);
-  var auto=drawStandby(rem.g,rem.r);
-  if(auto){result.auto=auto;renderPasses();}
+/* ─────────────────────── session ───────────────────────── */
+const SS='airport-tee-swap-session';
+function loadSession(){ try{ return JSON.parse(sessionStorage.getItem(SS))||null; }catch(e){ return null; } }
+function saveSession(s){ try{ sessionStorage.setItem(SS,JSON.stringify(s)); }catch(e){} }
+function clearSession(){ try{ sessionStorage.removeItem(SS); }catch(e){} }
+
+/* ──────────────────── database layer ───────────────────── */
+/* Real mode: Firebase RTDB. Rules make meta / pinHash / claimed / entries /
+   draw write-once, so nothing can be edited, replaced, or redrawn.
+   Demo mode (no config): in-memory store, this tab only. */
+async function makeDb(){
+  if(CFG){
+    const appMod = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+    const dbMod  = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js');
+    const fapp = appMod.initializeApp(CFG);
+    const rtdb = dbMod.getDatabase(fapp);
+    return {
+      demo:false,
+      watchRoom(id,cb){
+        return dbMod.onValue(dbMod.ref(rtdb,'rooms/'+id), snap=>cb(snap.val()),
+          err=>{ console.error(err); toast('Could not reach the board — check your connection.'); });
+      },
+      async writeOnce(path,val){
+        try{ await dbMod.set(dbMod.ref(rtdb,'rooms/'+path), val); return {ok:true}; }
+        catch(e){
+          const denied = String(e && (e.code||e.message||e)).toUpperCase().includes('PERMISSION_DENIED');
+          return {ok:false, code: denied?'exists':'network'};
+        }
+      },
+      async claim(roomId,gifteeIdx,giverIdx){
+        try{
+          const r=dbMod.ref(rtdb,`rooms/${roomId}/claimed/${gifteeIdx}`);
+          const res=await dbMod.runTransaction(r, cur => cur===null ? giverIdx : undefined);
+          return res.committed;
+        }catch(e){ return false; }
+      }
+    };
+  }
+  /* demo store */
+  const rooms={}, subs={};
+  const clone=o=>o===null||o===undefined?null:JSON.parse(JSON.stringify(o));
+  const notify=id=>(subs[id]||[]).forEach(cb=>cb(clone(rooms[id]??null)));
+  return {
+    demo:true,
+    watchRoom(id,cb){
+      (subs[id]=subs[id]||[]).push(cb);
+      cb(clone(rooms[id]??null));
+      return ()=>{ subs[id]=(subs[id]||[]).filter(f=>f!==cb); };
+    },
+    async writeOnce(path,val){
+      const parts=path.split('/'), id=parts[0];
+      rooms[id]=rooms[id]||{};
+      let node=rooms[id];
+      for(let i=1;i<parts.length-1;i++){ node[parts[i]]=node[parts[i]]||{}; node=node[parts[i]]; }
+      const leaf=parts[parts.length-1];
+      if(parts.length===1){ return {ok:false,code:'exists'}; }
+      if(node[leaf]!==undefined) return {ok:false,code:'exists'};
+      node[leaf]=clone(val); notify(id); return {ok:true};
+    },
+    async claim(roomId,gifteeIdx,giverIdx){
+      const room=rooms[roomId]; if(!room) return false;
+      room.claimed=room.claimed||{};
+      if(room.claimed[gifteeIdx]!==undefined) return false;
+      room.claimed[gifteeIdx]=giverIdx; notify(roomId); return true;
+    }
+  };
 }
 
-function resetAll(){
-  state=defaultState();
-  try{localStorage.removeItem(LS);}catch(e){}
-  result=null;
-  $('#results').hidden=true;
-  showErrors([]);
-  renderNames();renderPairs();
-  window.scrollTo({top:0,behavior:'smooth'});
+/* ─────────────────────── app state ─────────────────────── */
+let db=null;
+let roomId=null, room=null, roomLoaded=false, unsub=null;
+let session=loadSession();
+let pinFlow=null;            /* {idx, mode:'set'|'enter'} */
+let justCreated=false;
+let drawTimer=null;
+let createDraft={ names:Array(N).fill(''), knows:Array(N).fill(false) };
+
+function meta(){ return room && room.meta ? room.meta : null; }
+function knowers(){ return meta() ? meta().knowers : []; }
+function standby(){ const ks=knowers(); return [0,1,2,3,4].filter(i=>!ks.includes(i)); }
+function entries(){ return (room && room.entries) || {}; }
+function entryCount(){ return knowers().filter(k=>entries()[k]!==undefined).length; }
+function isComplete(){ return !!(room && room.draw); }
+function signedIn(){ return session && session.room===roomId ? session.idx : null; }
+
+function shareUrl(){
+  return location.origin + location.pathname + '#r=' + roomId;
 }
 
-function buildFlap(){
-  var el=$('#flapTitle'), text=el.getAttribute('data-text');
-  el.textContent='';
-  for(var i=0;i<text.length;i++){
-    var ch=text[i], s=document.createElement('span');
-    if(ch===' '){s.className='flap-gap';}
-    else{s.className='flap-cell';s.textContent=ch;}
-    el.appendChild(s);
+/* ─────────────────────── routing ───────────────────────── */
+/* RTDB coerces numeric-keyed maps into arrays with null gaps — normalize back */
+function normMap(v){
+  const o={};
+  if(v && typeof v==='object'){
+    Object.keys(v).forEach(k=>{ if(v[k]!==null && v[k]!==undefined) o[k]=v[k]; });
+  }
+  return o;
+}
+function normalizeRoom(r){
+  if(!r) return r;
+  r.players=normMap(r.players);
+  r.claimed=normMap(r.claimed);
+  r.entries=normMap(r.entries);
+  r.draw = r.draw==null ? null : normMap(r.draw);
+  return r;
+}
+
+function route(){
+  if(!db) return;
+  const m=location.hash.match(/r=([a-z0-9]{6,})/);
+  const id=m?m[1]:null;
+  if(id===roomId){ render('route'); return; }
+  if(unsub){ try{unsub();}catch(e){} unsub=null; }
+  roomId=id; room=null; roomLoaded=false; pinFlow=null;
+  if(roomId){
+    unsub=db.watchRoom(roomId, snap=>{
+      room=normalizeRoom(snap); roomLoaded=true;
+      onRoomData();
+      render('db');
+    });
+  }
+  render('route');
+}
+window.addEventListener('hashchange',route);
+
+/* react to fresh data: session sanity, self-repair, auto-draw */
+function onRoomData(){
+  if(!room) return;
+  const me=signedIn();
+  if(me!==null){
+    const ph=room.players && room.players[me] && room.players[me].pinHash;
+    if(!ph || ph!==session.hash){ clearSession(); session=null; }
+  }
+  /* repair: claimed by me but entry write failed mid-flight */
+  const me2=signedIn();
+  if(me2!==null && room.claimed && entries()[me2]===undefined){
+    for(const g of Object.keys(room.claimed)){
+      if(room.claimed[g]===me2){ db.writeOnce(`${roomId}/entries/${me2}`, Number(g)); break; }
+    }
+  }
+  /* auto-draw when the third entry lands (write-once: only one attempt wins) */
+  if(meta() && entryCount()===K && !room.draw && !drawTimer){
+    drawTimer=setTimeout(async ()=>{
+      drawTimer=null;
+      if(!room || !meta() || room.draw || entryCount()!==K) return;
+      const taken=knowers().map(k=>entries()[k]);
+      const remR=[0,1,2,3,4].filter(i=>!taken.includes(i));
+      const auto=drawStandby(standby().slice(), remR);
+      if(!auto) return;
+      const draw={}; auto.forEach(p=>{ draw[p.g]=p.r; });
+      await db.writeOnce(`${roomId}/draw`, draw);
+    }, 250+randInt(1500));
   }
 }
 
+/* ─────────────────────── rendering ─────────────────────── */
+function el(html){ const t=document.createElement('template'); t.innerHTML=html.trim(); return t.content.firstElementChild; }
+
+function render(reason){
+  const app=$('#app');
+  /* don't clobber a PIN or pick in progress when background data updates;
+     stale claims are caught safely by the claim transaction on submit */
+  const ae=document.activeElement;
+  if(reason==='db' && ae && (ae.tagName==='INPUT'||ae.tagName==='SELECT') && app.contains(ae)) return;
+
+  let node;
+  if(!db) node=viewBoot();
+  else if(!roomId) node=viewCreate();
+  else if(!roomLoaded) node=viewBoot('Finding the board…');
+  else if(!room) node=viewNoRoom();
+  else if(signedIn()===null) node=(pinFlow?viewPin():viewIdentify());
+  else node=viewHome();
+
+  app.replaceChildren(node);
+}
+
+function demoBanner(){
+  return db && db.demo
+    ? `<div class="banner gold">Demo mode — data lives only in this tab. The deployed board syncs everyone's entries live.</div>`
+    : '';
+}
+
+function viewBoot(msg){
+  return el(`<div class="screen"><div class="banner">${esc(msg||'Warming up the board…')}</div></div>`);
+}
+
+function viewNoRoom(){
+  return el(`<div class="screen">
+    ${demoBanner()}
+    <div class="banner">No board at this link${db.demo?' (demo boards vanish when the tab closes)':''}.</div>
+    <div class="cta-row"><button class="big-btn" onclick="location.hash=''">Create a new board</button></div>
+  </div>`);
+}
+
+/* ── create ── */
+function viewCreate(){
+  const node=el(`<div class="screen">
+    ${demoBanner()}
+    <section class="ticket">
+      <div class="ticket-strip"><span>Form 01 · File the flight plan</span><span class="dots">·····</span></div>
+      <div class="ticket-body">
+        <h2>Set up the swap</h2>
+        <p class="hint">Enter all five friends and mark the three who already know who they're gifting. You'll get one link to send everyone.</p>
+        <div class="names-grid" id="createGrid"></div>
+        <div class="errors" id="createErrors" hidden><ul></ul></div>
+        <div class="cta-row"><button class="big-btn" id="createBtn">Create the board ✈</button></div>
+      </div>
+    </section>
+  </div>`);
+  const grid=node.querySelector('#createGrid');
+  const ph=['e.g. Maya','e.g. Dev','e.g. Kiran','e.g. Tulsi','e.g. Ash'];
+  createDraft.names.forEach((val,i)=>{
+    const row=el(`<div class="name-row">
+      <label class="field"><span class="field-label">FRIEND ${i+1}</span></label>
+      <button type="button" class="knows-toggle" aria-pressed="${createDraft.knows[i]}">${createDraft.knows[i]?'Knows ✓':'Knows?'}</button>
+    </div>`);
+    const input=document.createElement('input');
+    input.type='text'; input.maxLength=24; input.autocomplete='off';
+    input.placeholder=ph[i]; input.value=val;
+    input.addEventListener('input',()=>{ createDraft.names[i]=input.value; });
+    row.querySelector('.field').appendChild(input);
+    const tog=row.querySelector('.knows-toggle');
+    tog.addEventListener('click',()=>{
+      createDraft.knows[i]=!createDraft.knows[i];
+      tog.setAttribute('aria-pressed',String(createDraft.knows[i]));
+      tog.textContent=createDraft.knows[i]?'Knows ✓':'Knows?';
+    });
+    grid.appendChild(row);
+  });
+  node.querySelector('#createBtn').addEventListener('click',()=>createRoom(node));
+  return node;
+}
+
+async function createRoom(node){
+  const names=createDraft.names.map(n=>n.trim());
+  const errs=[];
+  if(names.some(n=>!n)) errs.push('Enter all five names.');
+  const lower=names.filter(Boolean).map(n=>n.toLowerCase());
+  if(new Set(lower).size!==lower.length) errs.push('Names must be unique.');
+  const ks=createDraft.knows.map((v,i)=>v?i:-1).filter(i=>i>=0);
+  if(ks.length!==K) errs.push(`Mark exactly three as "knows" — currently ${ks.length}.`);
+  const box=node.querySelector('#createErrors'), ul=box.querySelector('ul');
+  ul.innerHTML=''; errs.forEach(m=>{ const li=document.createElement('li'); li.textContent=m; ul.appendChild(li); });
+  box.hidden=errs.length===0;
+  if(errs.length) return;
+
+  const btn=node.querySelector('#createBtn'); btn.disabled=true;
+  const id=randId(10);
+  const res=await db.writeOnce(`${id}/meta`,{ names, knowers:ks, v:2, created:Date.now() });
+  btn.disabled=false;
+  if(!res.ok){ toast('Could not create the board — try again.'); return; }
+  justCreated=true;
+  location.hash='r='+id;
+}
+
+/* ── shared chrome ── */
+function shareRow(){
+  const url=shareUrl();
+  const row=el(`<div class="share-row">
+    <div class="share-link">${esc(url)}</div>
+    <button class="ghost-btn" type="button">Copy link</button>
+  </div>`);
+  row.querySelector('button').addEventListener('click',()=>copyText(url));
+  return row;
+}
+function progressStrip(){
+  const m=meta(); const ents=entries();
+  const wrapEl=el(`<div class="progress"><span class="progress-label">Pre-booked · ${entryCount()}/${K} filed</span></div>`);
+  knowers().forEach(k=>{
+    const done=ents[k]!==undefined;
+    const c=el(`<span class="chip ${done?'done':''} ${signedIn()===k?'me':''}">${esc(m.names[k])} ${done?'✓':'…'}</span>`);
+    wrapEl.appendChild(c);
+  });
+  return wrapEl;
+}
+
+/* ── identify ── */
+function viewIdentify(){
+  const m=meta();
+  const node=el(`<div class="screen">
+    ${demoBanner()}
+    ${justCreated?'<div class="banner gold">Board created. Send the link below to all five — each person taps their own name and sets a PIN on first visit.</div>':''}
+  </div>`);
+  node.appendChild(shareRow());
+  node.appendChild(progressStrip());
+  const sect=el(`<section class="ticket"><div class="ticket-strip"><span>Security · Who are you?</span><span class="dots">·····</span></div>
+    <div class="ticket-body"><h2>Tap your name</h2>
+    <p class="hint">First visit sets your PIN; after that you sign in with it. Only you see your pass.</p>
+    <div class="people-grid" id="people"></div></div></section>`);
+  const grid=sect.querySelector('#people');
+  m.names.forEach((name,i)=>{
+    const isK=knowers().includes(i);
+    const hasPin=!!(room.players && room.players[i] && room.players[i].pinHash);
+    const entered=entries()[i]!==undefined;
+    const b=el(`<button type="button" class="person-btn">
+      <span class="person-name">${esc(name)}</span>
+      <span class="person-tags">
+        <span class="ptag ${isK?'role-k':'role-s'}">${isK?'Pre-booked':'Standby'}</span>
+        <span class="ptag pin">${hasPin?'PIN set':'Sets PIN on entry'}</span>
+        ${isK&&entered?'<span class="ptag entered">Pair filed ✓</span>':''}
+      </span>
+    </button>`);
+    b.addEventListener('click',()=>{ pinFlow={idx:i, mode:hasPin?'enter':'set'}; render('nav'); });
+    grid.appendChild(b);
+  });
+  node.appendChild(sect);
+  return node;
+}
+
+/* ── pin ── */
+function viewPin(){
+  const m=meta(); const i=pinFlow.idx; const setMode=pinFlow.mode==='set';
+  const node=el(`<div class="screen">
+    <section class="ticket">
+      <div class="ticket-strip"><span>Security · ${setMode?'Set your PIN':'PIN check'}</span><span class="dots">·····</span></div>
+      <div class="ticket-body">
+        <h2>${setMode?'Welcome aboard':'Welcome back'}, ${esc(m.names[i])}</h2>
+        <p class="hint">${setMode
+          ?'Choose a PIN (4–12 characters). You\u2019ll use it every time you check the board — there\u2019s no reset, so make it memorable.'
+          :'Enter the PIN you set on your first visit.'}</p>
+        <div class="names-grid">
+          <label class="field"><span class="field-label">PIN</span><input type="password" id="pin1" maxlength="12" autocomplete="off" inputmode="text"></label>
+          ${setMode?'<label class="field"><span class="field-label">PIN AGAIN</span><input type="password" id="pin2" maxlength="12" autocomplete="off" inputmode="text"></label>':''}
+        </div>
+        <div class="pin-actions">
+          <button class="big-btn" id="pinGo">${setMode?'Set PIN & board':'Sign in'}</button>
+          <button class="ghost-btn" id="pinBack" type="button">Back</button>
+        </div>
+      </div>
+    </section>
+  </div>`);
+  node.querySelector('#pinBack').addEventListener('click',()=>{ pinFlow=null; render('nav'); });
+  const go=node.querySelector('#pinGo');
+  const submit=()=>submitPin(node,i,setMode,go);
+  go.addEventListener('click',submit);
+  node.querySelectorAll('input').forEach(inp=>inp.addEventListener('keydown',e=>{ if(e.key==='Enter') submit(); }));
+  setTimeout(()=>{ const p=node.querySelector('#pin1'); if(p) p.focus(); },50);
+  return node;
+}
+
+async function submitPin(node,i,setMode,btn){
+  const p1=node.querySelector('#pin1').value;
+  if(p1.length<4){ toast('PIN needs at least 4 characters.'); return; }
+  if(setMode){
+    const p2=node.querySelector('#pin2').value;
+    if(p1!==p2){ toast('PINs don\u2019t match — try again.'); return; }
+  }
+  btn.disabled=true;
+  const hash=await hashPin(roomId,i,p1);
+  if(setMode){
+    const res=await db.writeOnce(`${roomId}/players/${i}/pinHash`, hash);
+    btn.disabled=false;
+    if(!res.ok && res.code==='exists'){
+      pinFlow={idx:i,mode:'enter'};
+      toast('A PIN was already set for this name — sign in with it.');
+      render('nav'); return;
+    }
+    if(!res.ok){ toast('Could not save — check your connection.'); return; }
+    session={room:roomId, idx:i, hash}; saveSession(session); pinFlow=null; render('nav');
+  }else{
+    btn.disabled=false;
+    const stored=room.players && room.players[i] && room.players[i].pinHash;
+    if(stored && stored===hash){
+      session={room:roomId, idx:i, hash}; saveSession(session); pinFlow=null; render('nav');
+    }else{
+      toast('Wrong PIN for '+meta().names[i]+'.');
+    }
+  }
+}
+
+/* ── home ── */
+function viewHome(){
+  const m=meta(); const me=signedIn();
+  const isK=knowers().includes(me);
+  const node=el(`<div class="screen">${demoBanner()}</div>`);
+
+  const bar=el(`<div class="signbar"><span>Signed in as <b>${esc(m.names[me])}</b> · ${isK?'Pre-booked':'Standby'}</span></div>`);
+  const out=el(`<button class="ghost-btn" type="button">Sign out</button>`);
+  out.addEventListener('click',()=>{ clearSession(); session=null; pinFlow=null; render('nav'); });
+  bar.appendChild(out);
+  node.appendChild(bar);
+  node.appendChild(progressStrip());
+
+  if(isK && entries()[me]===undefined){
+    node.appendChild(viewEntryForm(me));
+  }else if(isK){
+    node.appendChild(el(`<h2 class="results-head">— Your boarding pass —</h2>`));
+    const wrapEl=el(`<div class="passes"></div>`);
+    wrapEl.appendChild(passCard(me, entries()[me], {standby:false, faceDown:false, seat:knowers().indexOf(me)+1}));
+    wrapEl.appendChild(el(`<p class="cta-note" style="text-align:center;color:#8b98b4;font-size:13px;margin:6px 0 0">${
+      isComplete()?'All five pairs are assigned. See you at the gate ✈':'Filed and locked. The standby draw fires when all three are in.'
+    }</p>`));
+    node.appendChild(wrapEl);
+  }else if(!isComplete()){
+    node.appendChild(el(`<section class="ticket"><div class="ticket-strip"><span>Standby lounge</span><span class="dots">·····</span></div>
+      <div class="ticket-body waiting">
+        <h3>You're flying standby, ${esc(m.names[me])}</h3>
+        <p>${entryCount()} of ${K} pre-booked pairs filed. The moment the third lands, your giftee is drawn automatically — check back, or just leave this open.</p>
+        <div class="runway" aria-hidden="true"><span class="plane">✈</span></div>
+      </div></section>`));
+  }else{
+    node.appendChild(el(`<h2 class="results-head">— Final boarding · Gate 5 —</h2>`));
+    const wrapEl=el(`<div class="passes"></div>`);
+    const seat=K+standby().indexOf(me)+1;
+    wrapEl.appendChild(passCard(me, room.draw[me], {standby:true, faceDown:true, seat}));
+    node.appendChild(wrapEl);
+  }
+  return node;
+}
+
+function viewEntryForm(me){
+  const m=meta();
+  const claimedIdx=Object.keys(room.claimed||{}).map(Number);
+  const open=[0,1,2,3,4].filter(i=>i!==me && !claimedIdx.includes(i));
+  const sect=el(`<section class="ticket">
+    <div class="ticket-strip"><span>Form 02 · File your pair</span><span class="dots">·····</span></div>
+    <div class="ticket-body">
+      <h2>Who are you gifting, ${esc(m.names[me])}?</h2>
+      <p class="hint">Only unclaimed giftees are listed. One shot — it locks when you file it.</p>
+      <div class="names-grid"><label class="field"><span class="field-label">GIFTING AN AIRPORT TEE TO</span><select id="gifteeSel"></select></label></div>
+      <div class="pin-actions"><button class="big-btn" id="fileBtn">File the pair ✈</button></div>
+    </div>
+  </section>`);
+  const sel=sect.querySelector('#gifteeSel');
+  const prev=sel.value;
+  sel.innerHTML='<option value="-1">— pick —</option>'+open.map(i=>`<option value="${i}">${esc(m.names[i])}</option>`).join('');
+  if(open.map(String).includes(prev)) sel.value=prev;
+  sect.querySelector('#fileBtn').addEventListener('click',async ev=>{
+    const g=parseInt(sel.value,10);
+    if(!(g>=0)){ toast('Pick your giftee first.'); return; }
+    const btn=ev.currentTarget; btn.disabled=true;
+    const got=await db.claim(roomId,g,me);
+    if(!got){ btn.disabled=false; toast(`${m.names[g]} was just claimed by someone else — pick another.`); render('nav'); return; }
+    await db.writeOnce(`${roomId}/entries/${me}`, g);
+    await db.writeOnce(`${roomId}/players/${me}/hasEntered`, true);
+    /* snapshot listener re-renders into the pass view */
+  });
+  return sect;
+}
+
+function passCard(giverIdx, gifteeIdx, opts){
+  const m=meta();
+  const giver=m.names[giverIdx], rec=m.names[gifteeIdx];
+  const art=el(`<article class="pass ${opts.standby?'standby':''}">
+    <div class="pass-main">
+      <div class="pass-top"><span>Airtee Airways · Boarding pass</span>
+      <span class="tag ${opts.standby?'tag-standby':'tag-booked'}">${opts.standby?'Standby':'Pre-booked'}</span></div>
+      <div class="pass-row"><span class="lbl">Passenger</span><span class="val">${esc(giver)}</span></div>
+      <div class="pass-row"><span class="lbl">Gifting an airport tee to</span><span class="val val-big">${esc(rec)}</span></div>
+      <div class="pass-meta">Flight TS-10${opts.seat} · Gate 5 · Seat ${opts.seat}A · Carry-on: 1 tee</div>
+      ${opts.standby?'<div class="stamp">Auto-assigned</div>':''}
+    </div>
+    <div class="pass-stub">
+      <div class="stub-top">${esc(initials(giver))} ✈ ${esc(initials(rec))}</div>
+      <div class="stub-mid pass-row"><span class="lbl">To</span><span class="val">${esc(rec)}</span></div>
+      <div class="barcode" aria-hidden="true"></div>
+    </div>
+    ${opts.faceDown?`<button class="cover" type="button">
+      <span class="cover-kicker">Standby passenger</span>
+      <span class="cover-name">${esc(giver)}</span>
+      <span class="cover-cta">Tap to reveal your giftee</span>
+    </button>`:''}
+  </article>`);
+  const cover=art.querySelector('.cover');
+  if(cover) cover.addEventListener('click',()=>art.classList.add('revealed'));
+  return art;
+}
+
+/* ─────────────────────── boot ──────────────────────────── */
+function buildFlap(){
+  const elx=$('#flapTitle'), text=elx.getAttribute('data-text');
+  elx.textContent='';
+  for(const ch of text){
+    const s=document.createElement('span');
+    if(ch===' '){ s.className='flap-gap'; }
+    else{ s.className='flap-cell'; s.textContent=ch; }
+    elx.appendChild(s);
+  }
+}
 buildFlap();
-renderNames();
-renderPairs();
-$('#assignBtn').addEventListener('click',assign);
-$('#reshuffleBtn').addEventListener('click',reshuffle);
-$('#resetBtn').addEventListener('click',resetAll);
-})();
+render('boot');
+db=await makeDb();
+route();
 </script>
 </body>
 </html>
