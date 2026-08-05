@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Airport Tee Swap · Gate 5</title>
+<meta name="description" content="Gift-exchange matcher for five friends swapping airport t-shirts. Three pre-book their pairs, two fly standby and get drawn at random.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0b1626;
+  --panel:#0e1c33;
+  --line:#24395e;
+  --amber:#ffc46b;
+  --amber-deep:#e09a3a;
+  --mint:#7fe0a6;
+  --sky:#8ab8ff;
+  --paper:#f7f1e3;
+  --paper-2:#efe5cf;
+  --perf:#c3b391;
+  --ink:#1b2a47;
+  --ink-soft:#5b6a8c;
+  --red:#d8452f;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --cond:'Barlow Condensed','Arial Narrow',Arial,sans-serif;
+  --body:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(1100px 500px at 50% -140px, #14274a 0%, transparent 60%),
+    var(--night);
+  color:#e8ecf5;
+  font:16px/1.55 var(--body);
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px}
+
+/* ── Departures board header ─────────────────────────── */
+.board{
+  padding:40px 0 8px;
+  text-align:center;
+}
+.board-sub{
+  font:500 12px/1 var(--mono);
+  letter-spacing:.32em;
+  color:var(--sky);
+  text-transform:uppercase;
+  margin:0 0 16px;
+}
+.board-sub-2{color:var(--amber-deep);margin:16px 0 0;letter-spacing:.24em}
+.flap{
+  margin:0;
+  font:600 clamp(26px,6.4vw,52px)/1 var(--mono);
+  letter-spacing:.02em;
+  color:var(--amber);
+  text-transform:uppercase;
+  display:flex;flex-wrap:wrap;justify-content:center;gap:5px;
+}
+.flap-cell{
+  display:inline-block;
+  background:linear-gradient(#08101f 48%, #0d1a30 52%);
+  border:1px solid #1e3153;
+  border-radius:5px;
+  padding:.18em .1em .14em;
+  min-width:.92em;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 3px 8px rgba(0,0,0,.45);
+  text-shadow:0 0 14px rgba(255,196,107,.35);
+}
+.flap-gap{min-width:.5em}
+.runway{
+  position:relative;
+  height:2px;
+  background:repeating-linear-gradient(90deg, var(--line) 0 26px, transparent 26px 40px);
+  margin:34px auto 0;
+  max-width:640px;
+  overflow:visible;
+}
+.plane{
+  position:absolute;top:-15px;left:-4%;
+  font-size:19px;color:var(--sky);
+  animation:fly 10s linear infinite;
+}
+@keyframes fly{from{left:-4%}to{left:101%}}
+.tagline{
+  max-width:560px;margin:22px auto 0;
+  color:#aab6cf;font-size:15.5px;
+}
+
+/* ── Ticket-styled form sections ─────────────────────── */
+main{padding:34px 0 90px}
+.ticket{
+  background:var(--paper);
+  color:var(--ink);
+  border-radius:14px;
+  margin:0 0 22px;
+  box-shadow:0 14px 34px rgba(0,0,0,.4);
+  overflow:hidden;
+}
+.ticket-strip{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:9px 20px;
+  background:var(--ink);
+  color:var(--paper);
+  font:500 11px/1 var(--mono);
+  letter-spacing:.22em;text-transform:uppercase;
+}
+.ticket-strip .dots{color:var(--amber);letter-spacing:.4em}
+.ticket-body{padding:20px 20px 24px}
+.ticket h2{
+  margin:0 0 4px;
+  font:700 27px/1.1 var(--cond);
+  letter-spacing:.03em;text-transform:uppercase;
+}
+.ticket .hint{margin:0 0 18px;color:var(--ink-soft);font-size:14.5px}
+
+.names-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field-label{font:600 10.5px/1 var(--mono);letter-spacing:.2em;color:var(--ink-soft)}
+input[type=text],select{
+  font:600 17px/1.2 var(--cond);
+  letter-spacing:.04em;
+  color:var(--ink);
+  background:#fffdf6;
+  border:1.5px solid #d8cbab;
+  border-radius:9px;
+  padding:10px 12px;
+  width:100%;
+  appearance:auto;
+}
+input[type=text]::placeholder{color:#b3a988;font-weight:500}
+input[type=text]:focus-visible,select:focus-visible,button:focus-visible{
+  outline:3px solid var(--sky);outline-offset:2px;
+}
+.pair-row{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;
+  padding:10px 0;
+}
+.pair-row + .pair-row{border-top:1px dashed var(--perf)}
+.pair-arrow{
+  font:600 11px/1 var(--mono);letter-spacing:.14em;
+  color:var(--ink-soft);text-transform:uppercase;white-space:nowrap;
+}
+
+/* ── Errors, buttons ─────────────────────────────────── */
+.errors{
+  background:#3a1410;
+  border:1px solid #7c2a1d;
+  color:#ffc9bd;
+  border-radius:12px;
+  padding:14px 18px;
+  margin:0 0 18px;
+  font-size:14.5px;
+}
+.errors ul{margin:0;padding-left:18px}
+.errors li + li{margin-top:4px}
+.cta-row{text-align:center;margin:26px 0 8px}
+.big-btn{
+  font:600 17px/1 var(--mono);
+  letter-spacing:.14em;text-transform:uppercase;
+  color:#231503;
+  background:linear-gradient(180deg,#ffd28a,var(--amber));
+  border:none;border-radius:12px;
+  padding:17px 30px;
+  cursor:pointer;
+  box-shadow:0 10px 26px rgba(255,196,107,.22);
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.big-btn:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(255,196,107,.3)}
+.big-btn:active{transform:translateY(1px)}
+.cta-note{margin:14px auto 0;max-width:480px;color:#8b98b4;font-size:13px}
+.ghost-btn{
+  font:500 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--sky);
+  background:transparent;
+  border:1.5px solid var(--line);
+  border-radius:10px;
+  padding:11px 16px;cursor:pointer;
+}
+.ghost-btn:hover{border-color:var(--sky)}
+
+/* ── Results: boarding passes ────────────────────────── */
+#results{margin-top:48px}
+.results-head{
+  text-align:center;
+  font:600 15px/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;
+  color:var(--amber);
+  margin:0 0 22px;
+}
+.passes{display:grid;gap:16px}
+.pass{
+  position:relative;
+  display:flex;
+  background:var(--paper);
+  color:var(--ink);
+  border-radius:14px;
+  box-shadow:0 12px 30px rgba(0,0,0,.42);
+  overflow:hidden;
+  animation:arrive .5s ease both;
+  animation-delay:var(--d,0ms);
+}
+@keyframes arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pass-main{flex:1;padding:16px 20px 18px;position:relative;min-width:0}
+.pass-top{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  font:500 10.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink-soft);
+  margin-bottom:14px;
+}
+.tag{padding:4px 8px;border-radius:5px;font-weight:600;letter-spacing:.14em}
+.tag-booked{background:#dff3e6;color:#1d6b3f}
+.tag-standby{background:#ffe9c9;color:#9a5b0a}
+.pass-row{display:flex;flex-direction:column;gap:1px;margin-bottom:10px}
+.lbl{font:600 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.val{font:700 24px/1.1 var(--cond);letter-spacing:.03em;text-transform:uppercase;overflow-wrap:anywhere}
+.val-big{font-size:37px;color:#12213d}
+.pass-meta{
+  font:500 10.5px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-soft);
+  border-top:1px solid #e4d9bd;padding-top:10px;margin-top:2px;
+}
+.stamp{
+  position:absolute;right:16px;top:46%;
+  transform:rotate(-11deg);
+  border:2.5px solid var(--red);color:var(--red);
+  font:600 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  padding:6px 9px;border-radius:6px;
+  opacity:.8;pointer-events:none;
+}
+.pass-stub{
+  width:196px;flex-shrink:0;
+  background:var(--paper-2);
+  border-left:2px dashed var(--perf);
+  padding:16px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+  position:relative;
+}
+.pass-stub::before,.pass-stub::after{
+  content:'';position:absolute;left:-11px;width:20px;height:20px;
+  background:var(--night);border-radius:50%;
+}
+.pass-stub::before{top:-11px}
+.pass-stub::after{bottom:-11px}
+.stub-top{font:600 15px/1 var(--mono);letter-spacing:.1em;color:var(--ink-soft)}
+.stub-mid .val{font-size:21px}
+.barcode{
+  height:34px;border-radius:3px;
+  background:
+    repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px,
+      var(--ink) 5px 6px, transparent 6px 11px,
+      var(--ink) 11px 14px, transparent 14px 16px);
+}
+.cover{
+  position:absolute;inset:0;z-index:2;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+  background:
+    radial-gradient(500px 200px at 50% 0%, #16294a 0%, transparent 70%),
+    linear-gradient(150deg,#122540,#0b1728);
+  border:none;border-radius:14px;
+  color:var(--amber);cursor:pointer;
+  transition:transform .55s ease, opacity .55s ease;
+  transform-origin:50% 0%;
+}
+.cover-kicker{font:500 11px/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--sky)}
+.cover-name{font:700 30px/1 var(--cond);letter-spacing:.05em;text-transform:uppercase;color:#f2f5fb}
+.cover-cta{font:600 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase}
+.pass.revealed .cover{transform:perspective(700px) rotateX(84deg);opacity:0;pointer-events:none}
+.results-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+
+footer{
+  text-align:center;color:#5f6d8c;
+  font:500 11px/1.7 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  padding:0 18px 46px;
+}
+@media (max-width:600px){
+  .pass{flex-direction:column}
+  .pass-stub{width:auto;border-left:none;border-top:2px dashed var(--perf)}
+  .pass-stub::before{left:-11px;top:-11px}
+  .pass-stub::after{left:auto;right:-11px;top:-11px;bottom:auto}
+  .pair-row{grid-template-columns:1fr;gap:6px}
+  .pair-arrow{justify-self:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .plane{animation:none}
+  .pass{animation:none}
+  .cover{transition:opacity .2s}
+  .pass.revealed .cover{transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="board wrap">
+  <p class="board-sub">Airtee Intl ✈ Departures</p>
+  <h1 id="flapTitle" class="flap" data-text="AIRPORT TEE SWAP"></h1>
+  <p class="board-sub board-sub-2">Gate 5 · Party of 5 · 3 pre-booked · 2 standby</p>
+  <div class="runway" aria-hidden="true"><span class="plane">✈</span></div>
+  <p class="tagline">Three of you already know whose airport tee you're buying. The other two fly standby — the board draws their giftees at random. Fair, final, no self-gifting.</p>
+</header>
+
+<main class="wrap">
+  <noscript><div class="errors">This board needs JavaScript to draw the standby pairs.</div></noscript>
+
+  <section class="ticket" aria-labelledby="crewTitle">
+    <div class="ticket-strip"><span>Form 01 · Crew manifest</span><span class="dots">·····</span></div>
+    <div class="ticket-body">
+      <h2 id="crewTitle">Who's flying?</h2>
+      <p class="hint">Enter all five friends.</p>
+      <div class="names-grid" id="namesGrid"></div>
+    </div>
+  </section>
+
+  <section class="ticket" aria-labelledby="pairsTitle">
+    <div class="ticket-strip"><span>Form 02 · Pre-booked pairs</span><span class="dots">·····</span></div>
+    <div class="ticket-body">
+      <h2 id="pairsTitle">The three who know</h2>
+      <p class="hint">Each of the three picks themselves, then the friend they're gifting.</p>
+      <div id="pairsGrid"></div>
+    </div>
+  </section>
+
+  <div class="errors" id="errors" hidden><ul id="errorsList"></ul></div>
+
+  <div class="cta-row">
+    <button class="big-btn" id="assignBtn" type="button">Draw the standby two ✈</button>
+    <p class="cta-note">Standby giftees are drawn uniformly at random from the two unclaimed names — never themselves.</p>
+  </div>
+
+  <section id="results" hidden aria-labelledby="resultsTitle">
+    <h2 class="results-head" id="resultsTitle">— Final boarding · Gate 5 —</h2>
+    <div class="passes" id="passes"></div>
+    <div class="results-actions">
+      <button class="ghost-btn" id="reshuffleBtn" type="button">Redraw standby</button>
+      <button class="ghost-btn" id="resetBtn" type="button">Start over</button>
+    </div>
+  </section>
+</main>
+
+<footer>One tee per passenger · draw powered by crypto.getRandomValues</footer>
+
+<script>
+(function(){
+'use strict';
+var FRIENDS=5, KNOWN=3, LS='airport-tee-swap-v1';
+function $(s){return document.querySelector(s);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+});}
+
+/* ── state ── */
+function defaultState(){
+  return{
+    names:['','','','',''],
+    pairs:[{g:-1,r:-1},{g:-1,r:-1},{g:-1,r:-1}]
+  };
+}
+function loadState(){
+  try{
+    var raw=localStorage.getItem(LS);
+    if(!raw)return defaultState();
+    var s=JSON.parse(raw);
+    if(!s||!Array.isArray(s.names)||s.names.length!==FRIENDS||!Array.isArray(s.pairs)||s.pairs.length!==KNOWN)return defaultState();
+    return{
+      names:s.names.map(function(n){return typeof n==='string'?n:'';}),
+      pairs:s.pairs.map(function(p){return{
+        g:Number.isInteger(p.g)?p.g:-1,
+        r:Number.isInteger(p.r)?p.r:-1
+      };})
+    };
+  }catch(e){return defaultState();}
+}
+function saveState(){try{localStorage.setItem(LS,JSON.stringify(state));}catch(e){}}
+var state=loadState();
+var result=null;
+
+/* ── fair randomness ── */
+function randInt(n){ /* uniform 0..n-1 with rejection sampling */
+  if(n<=1)return 0;
+  var hasCrypto=typeof crypto!=='undefined'&&crypto.getRandomValues;
+  var limit=Math.floor(0x100000000/n)*n, x, buf=new Uint32Array(1);
+  do{
+    if(hasCrypto){crypto.getRandomValues(buf);x=buf[0];}
+    else{x=Math.floor(Math.random()*0x100000000);}
+  }while(x>=limit);
+  return x%n;
+}
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){
+    var j=randInt(i+1), t=a[i];a[i]=a[j];a[j]=t;
+  }
+  return a;
+}
+function drawStandby(givers,receivers){
+  for(var t=0;t<500;t++){
+    var r=shuffle(receivers.slice()), ok=true;
+    for(var i=0;i<givers.length;i++){if(r[i]===givers[i]){ok=false;break;}}
+    if(ok)return givers.map(function(g,i){return{g:g,r:r[i]};});
+  }
+  return null;
+}
+
+/* ── rendering ── */
+function trimmedNames(){return state.names.map(function(n){return n.trim();});}
+
+function renderNames(){
+  var grid=$('#namesGrid');grid.innerHTML='';
+  var ph=['e.g. Maya','e.g. Dev','e.g. Kiran','e.g. Tulsi','e.g. Ash'];
+  state.names.forEach(function(n,i){
+    var wrap=document.createElement('label');wrap.className='field';
+    var lab=document.createElement('span');lab.className='field-label';lab.textContent='FRIEND '+(i+1);
+    var input=document.createElement('input');
+    input.type='text';input.maxLength=24;input.autocomplete='off';
+    input.placeholder=ph[i];input.value=n;
+    input.addEventListener('input',function(){state.names[i]=input.value;saveState();renderPairs();});
+    wrap.appendChild(lab);wrap.appendChild(input);
+    grid.appendChild(wrap);
+  });
+}
+
+function fillSelect(sel,names,current,isExcluded){
+  var ph=document.createElement('option');ph.value='-1';ph.textContent='— pick —';
+  sel.appendChild(ph);
+  names.forEach(function(n,i){
+    if(!n)return;
+    if(isExcluded(i)&&i!==current)return;
+    var o=document.createElement('option');o.value=String(i);o.textContent=n;
+    sel.appendChild(o);
+  });
+  sel.value=String(current);
+  if(sel.value!==String(current))sel.value='-1';
+}
+
+function renderPairs(){
+  var box=$('#pairsGrid');box.innerHTML='';
+  var names=trimmedNames();
+  state.pairs.forEach(function(pair){ /* drop picks whose name was cleared */
+    if(pair.g>=0&&!names[pair.g])pair.g=-1;
+    if(pair.r>=0&&!names[pair.r])pair.r=-1;
+  });
+  state.pairs.forEach(function(pair,idx){
+    var row=document.createElement('div');row.className='pair-row';
+    var others=state.pairs.filter(function(_,i){return i!==idx;});
+    var otherG=others.map(function(p){return p.g;});
+    var otherR=others.map(function(p){return p.r;});
+    var gSel=document.createElement('select');
+    var rSel=document.createElement('select');
+    gSel.setAttribute('aria-label','Pair '+(idx+1)+': who is gifting');
+    rSel.setAttribute('aria-label','Pair '+(idx+1)+': who they gift to');
+    fillSelect(gSel,names,pair.g,function(i){return otherG.indexOf(i)!==-1;});
+    fillSelect(rSel,names,pair.r,function(i){return i===pair.g||otherR.indexOf(i)!==-1;});
+    gSel.addEventListener('change',function(){
+      pair.g=parseInt(gSel.value,10);
+      if(pair.r===pair.g)pair.r=-1;
+      saveState();renderPairs();
+    });
+    rSel.addEventListener('change',function(){
+      pair.r=parseInt(rSel.value,10);
+      saveState();renderPairs();
+    });
+    var arrow=document.createElement('span');arrow.className='pair-arrow';arrow.textContent='gifts ✈';
+    row.appendChild(gSel);row.appendChild(arrow);row.appendChild(rSel);
+    box.appendChild(row);
+  });
+}
+
+function showErrors(list){
+  var box=$('#errors'), ul=$('#errorsList');
+  ul.innerHTML='';
+  list.forEach(function(msg){
+    var li=document.createElement('li');li.textContent=msg;ul.appendChild(li);
+  });
+  box.hidden=list.length===0;
+}
+
+function validate(){
+  var errs=[], names=trimmedNames();
+  if(names.some(function(n){return !n;}))errs.push('Enter all five names on the crew manifest.');
+  var lower=names.filter(Boolean).map(function(n){return n.toLowerCase();});
+  var dupes=lower.filter(function(n,i){return lower.indexOf(n)!==i;});
+  if(dupes.length)errs.push('Names must be unique — duplicated: '+dupes.filter(function(n,i){return dupes.indexOf(n)===i;}).join(', ')+'.');
+  if(state.pairs.some(function(p){return p.g<0||p.r<0;}))errs.push('Fill in all three pre-booked pairs.');
+  var gs=state.pairs.map(function(p){return p.g;}).filter(function(v){return v>=0;});
+  var rs=state.pairs.map(function(p){return p.r;}).filter(function(v){return v>=0;});
+  if(new Set(gs).size!==gs.length)errs.push('Each friend gifts only once — a gifter is repeated.');
+  if(new Set(rs).size!==rs.length)errs.push('Each friend receives only once — a giftee is repeated.');
+  if(state.pairs.some(function(p){return p.g>=0&&p.g===p.r;}))errs.push("Nobody gifts themselves — that's just shopping.");
+  return errs;
+}
+
+function remaining(known){
+  var all=[0,1,2,3,4];
+  var gs=known.map(function(p){return p.g;});
+  var rs=known.map(function(p){return p.r;});
+  return{
+    g:all.filter(function(i){return gs.indexOf(i)===-1;}),
+    r:all.filter(function(i){return rs.indexOf(i)===-1;})
+  };
+}
+
+function assign(){
+  var errs=validate();
+  showErrors(errs);
+  if(errs.length){$('#results').hidden=true;return;}
+  var rem=remaining(state.pairs);
+  var auto=drawStandby(rem.g,rem.r);
+  if(!auto){showErrors(['No valid draw exists with these pairs — adjust one pre-booked pair.']);return;}
+  result={
+    known:state.pairs.map(function(p){return{g:p.g,r:p.r};}),
+    auto:auto
+  };
+  renderPasses();
+  var res=$('#results');res.hidden=false;
+  res.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function initials(n){
+  var s=n.split(/\s+/).map(function(w){return w.charAt(0);}).join('').toUpperCase().slice(0,3);
+  return s||'?';
+}
+
+function renderPasses(){
+  var names=trimmedNames();
+  var box=$('#passes');box.innerHTML='';
+  var entries=result.known.map(function(p,i){return{g:p.g,r:p.r,standby:false,n:i};})
+    .concat(result.auto.map(function(p,i){return{g:p.g,r:p.r,standby:true,n:KNOWN+i};}));
+  entries.forEach(function(e,i){
+    var giver=names[e.g], rec=names[e.r];
+    var art=document.createElement('article');
+    art.className='pass'+(e.standby?' standby':'');
+    art.style.setProperty('--d',(i*90)+'ms');
+    art.innerHTML=
+      '<div class="pass-main">'+
+        '<div class="pass-top"><span>Airtee Airways · Boarding pass</span>'+
+        '<span class="tag '+(e.standby?'tag-standby':'tag-booked')+'">'+(e.standby?'Standby':'Pre-booked')+'</span></div>'+
+        '<div class="pass-row"><span class="lbl">Passenger</span><span class="val">'+esc(giver)+'</span></div>'+
+        '<div class="pass-row"><span class="lbl">Gifting an airport tee to</span><span class="val val-big">'+esc(rec)+'</span></div>'+
+        '<div class="pass-meta">Flight TS-10'+(e.n+1)+' · Gate 5 · Seat '+(e.n+1)+'A · Carry-on: 1 tee</div>'+
+        (e.standby?'<div class="stamp">Auto-assigned</div>':'')+
+      '</div>'+
+      '<div class="pass-stub">'+
+        '<div class="stub-top">'+esc(initials(giver))+' ✈ '+esc(initials(rec))+'</div>'+
+        '<div class="stub-mid pass-row"><span class="lbl">To</span><span class="val">'+esc(rec)+'</span></div>'+
+        '<div class="barcode" aria-hidden="true"></div>'+
+      '</div>'+
+      (e.standby?
+        '<button class="cover" type="button">'+
+          '<span class="cover-kicker">Standby passenger</span>'+
+          '<span class="cover-name">'+esc(giver)+'</span>'+
+          '<span class="cover-cta">Tap to reveal your giftee</span>'+
+        '</button>':'');
+    var cover=art.querySelector('.cover');
+    if(cover)cover.addEventListener('click',function(){art.classList.add('revealed');});
+    box.appendChild(art);
+  });
+}
+
+function reshuffle(){
+  if(!result)return;
+  var rem=remaining(result.known);
+  var auto=drawStandby(rem.g,rem.r);
+  if(auto){result.auto=auto;renderPasses();}
+}
+
+function resetAll(){
+  state=defaultState();
+  try{localStorage.removeItem(LS);}catch(e){}
+  result=null;
+  $('#results').hidden=true;
+  showErrors([]);
+  renderNames();renderPairs();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function buildFlap(){
+  var el=$('#flapTitle'), text=el.getAttribute('data-text');
+  el.textContent='';
+  for(var i=0;i<text.length;i++){
+    var ch=text[i], s=document.createElement('span');
+    if(ch===' '){s.className='flap-gap';}
+    else{s.className='flap-cell';s.textContent=ch;}
+    el.appendChild(s);
+  }
+}
+
+buildFlap();
+renderNames();
+renderPairs();
+$('#assignBtn').addEventListener('click',assign);
+$('#reshuffleBtn').addEventListener('click',reshuffle);
+$('#resetBtn').addEventListener('click',resetAll);
+})();
+</script>
+</body>
+</html>
